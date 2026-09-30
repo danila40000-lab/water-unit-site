@@ -1,0 +1,793 @@
+/* =====================================================================
+   КОНСТРУКТОР УЗЛА ВВОДА ВОДЫ — стили
+   ЦВЕТА (меняйте здесь, если нужна другая палитра):
+     фон      -> #F5F7FA
+     акцент   -> #E86900
+     текст    -> #1A3A5C
+   ===================================================================== */
+
+:root {
+  --bg: #F5F7FA;
+  --accent: #E86900;
+  --accent-dark: #c75a00;
+  --text: #1A3A5C;
+  --text-soft: #5a7392;
+  --card: #ffffff;
+  --border: #dbe3ec;
+  --ok: #2e9e5b;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(26, 58, 92, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+img { max-width: 100%; display: block; }
+
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------------------------- ШАПКА ---------------------------- */
+.site-header {
+  background: linear-gradient(135deg, #1A3A5C 0%, #24507c 100%);
+  color: #fff;
+  padding: 26px 0;
+}
+
+.site-title {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.site-subtitle {
+  margin: 0;
+  color: #c9d8ea;
+  font-size: 15px;
+}
+
+/* ------------------------ ОСНОВНОЙ МАКЕТ ------------------------ */
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 28px;
+  padding-bottom: 40px;
+}
+
+/* Слева список деталей — 30% ширины */
+.parts-panel {
+  flex: 0 0 30%;
+  max-width: 30%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+/* Справа изображение узла — 70% ширины */
+.node-panel {
+  flex: 1 1 auto;
+  width: 70%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.panel-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.panel-hint {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+/* ---------------------- СПИСОК ДЕТАЛЕЙ ---------------------- */
+.parts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.part-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 12px 14px;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 14px;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+
+.part-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Подсветка активных деталей (тех, что есть в узле) */
+.part-btn.is-active {
+  border-color: var(--accent);
+  background: #FFF3E8;
+}
+
+.part-btn.is-core {
+  cursor: default;
+}
+
+.part-btn.is-core:hover {
+  transform: none;
+}
+
+.part-num {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-soft);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.part-btn.is-active .part-num {
+  background: var(--accent);
+  color: #fff;
+}
+
+.part-name {
+  flex: 1 1 auto;
+}
+
+.part-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.part-btn.is-active .part-tag {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------------------- ИЗОБРАЖЕНИЕ УЗЛА ---------------------- */
+.node-viewer {
+  position: relative;
+  width: 100%;
+  min-height: 450px;
+  height: 600px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.node-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform;
+  cursor: default;
+  transition: transform 0.05s ease-out;
+}
+
+.node-stage.is-zoomed {
+  cursor: grab;
+}
+
+.node-stage.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.node-image {
+  max-width: 100%;
+  max-height: 550px;
+  width: auto;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+/* Слой активных зон (hotspots) поверх картинки.
+   Прозрачный, события мыши ловят только сами зоны. */
+.hotspots-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Активные зоны (hotspots).
+   ПОЛНОСТЬЮ НЕВИДИМЫ: никакой рамки, фона и маркеров. Это только области наведения,
+   при попадании курсора на них показывается карточка детали (см. renderHotspots()).
+   Прямоугольные зоны задаются в процентах в renderHotspots(); точечные —
+   центрируются по left/top и компенсируют зум через --inv-zoom (ставится в JS). */
+.hotspot {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Прямоугольная зона — прозрачная область без всякой обводки. */
+.hotspot--area {
+  border: none;
+  background: transparent;
+}
+
+/* Точечный маркер в координате (x, y). Сам контейнер нулевого размера. */
+.hotspot--point {
+  width: 0;
+  height: 0;
+}
+
+/* Невидимая «мишень» точки: сохраняет размер 18×18 как область наведения,
+   но не рисует ни фона, ни рамки, ни тени. */
+.hotspot-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%) scale(var(--inv-zoom, 1));
+  transform-origin: center;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Кнопки управления масштабом */
+.zoom-controls {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 4px 6px;
+  box-shadow: 0 4px 16px rgba(26, 58, 92, 0.12);
+  z-index: 10;
+}
+
+.zoom-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background .15s, border-color .15s, color .15s, transform .1s;
+}
+
+.zoom-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #FFF3E8;
+  transform: translateY(-1px);
+}
+
+.zoom-btn:active {
+  transform: scale(0.95);
+}
+
+.zoom-btn-reset {
+  font-size: 14px;
+  margin-left: 2px;
+}
+
+.zoom-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft);
+  min-width: 44px;
+  text-align: center;
+  user-select: none;
+}
+
+/* Заглушка, если PNG для узла ещё не указан */
+.image-placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-soft);
+  text-align: center;
+  padding: 40px 16px;
+  font-size: 15px;
+}
+
+/* Атрибут hidden должен реально скрывать заглушку.
+   Без этого правила авторский display:flex перебивает [hidden]{display:none}
+   из браузерных стилей — и заглушка видна даже при наличии картинки. */
+.image-placeholder[hidden] {
+  display: none;
+}
+
+.image-placeholder small {
+  font-size: 12px;
+  opacity: .8;
+}
+
+/* ---------------------- ИНФО ОБ УЗЛЕ ---------------------- */
+.node-info {
+  margin-top: 16px;
+}
+
+.node-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.node-description {
+  margin: 0 0 12px;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.node-parts-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.chip {
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #FFF3E8;
+  color: var(--accent-dark);
+  border: 1px solid #ffd9b3;
+  font-size: 13px;
+}
+
+/* ---------------------- КНОПКА СБРОСА ---------------------- */
+.reset-btn {
+  margin-top: 18px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 2px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.reset-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------------------- ПЛАШКА КОНТАКТОВ ---------------------- */
+.site-footer {
+  background: #1A3A5C;
+  color: #fff;
+  padding: 18px 0;
+  margin-top: auto;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-contacts {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.footer-phone {
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.footer-phone:hover { color: #ffb877; }
+
+.footer-note {
+  color: #c9d8ea;
+  font-size: 13px;
+}
+
+.callback-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.callback-btn:hover { background: var(--accent-dark); }
+
+/* -------------------- КАРТОЧКА ДЕТАЛИ -------------------- */
+/* Показывается при наведении/тапе на активную зону узла. Позиция задаётся в JS. */
+.part-card {
+  position: fixed;
+  z-index: 60;
+  width: 272px;
+  max-width: calc(100vw - 24px);
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(26, 58, 92, 0.22);
+  pointer-events: none;
+}
+
+/* display:flex перебивает браузерное [hidden]{display:none} — гасим явно. */
+.part-card[hidden] {
+  display: none;
+}
+
+.part-card-photo-wrap {
+  position: relative;
+  flex: 0 0 84px;
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.part-card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.part-card-photo[hidden] {
+  display: none;
+}
+
+/* Заглушка вместо фото детали: крупная цифра. */
+.part-card-photo-fallback {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--accent);
+  opacity: .85;
+}
+
+.part-card-photo-fallback[hidden] {
+  display: none;
+}
+
+.part-card-body {
+  min-width: 0;
+}
+
+.part-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 4px;
+}
+
+.part-card-num {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.part-card-name {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.part-card-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+/* ---------------------- TOAST ---------------------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  background: #1A3A5C;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+  z-index: 100;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ============================ АДАПТИВ ============================ */
+/* На экранах < 768px панели располагаются вертикально (список сверху) */
+@media (max-width: 767px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .parts-panel,
+  .node-panel {
+    flex: 1 1 auto;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .node-viewer {
+    height: 475px;
+    min-height: 350px;
+  }
+
+  .node-image {
+    max-height: 425px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .callback-btn {
+    width: 100%;
+  }
+}
+
+.node--scale-1,
+.node--scale-2,
+.node--scale-3,
+.node--scale-4,
+.node--scale-5 {
+  max-width: 100%;
+}
+/* =====================================================================
+   НОВАЯ МОДЕЛЬ: БАЗА + ОПЦИИ
+   ===================================================================== */
+
+/* ---------------------- ПЕРЕКЛЮЧАТЕЛЬ БАЗЫ ---------------------- */
+.base-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.base-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  padding: 14px 16px;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+
+.base-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.base-card.is-selected {
+  border-color: var(--accent);
+  background: #FFF3E8;
+}
+
+.base-card-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.base-card.is-selected .base-card-title {
+  color: var(--accent-dark);
+}
+
+.base-card-subtitle {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+/* ---------------------- ОПИСАНИЕ БАЗЫ ---------------------- */
+.base-description {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.base-description b {
+  display: block;
+  color: var(--text);
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.base-description p {
+  margin: 0;
+}
+
+/* ---------------------- СЕКЦИЯ ОПЦИЙ ---------------------- */
+.options-section {
+  position: relative;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  transition: opacity .2s;
+}
+
+.options-section.is-disabled {
+  opacity: .45;
+  pointer-events: none;
+}
+
+.options-lock-note {
+  display: none;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.options-section.is-disabled .options-lock-note {
+  display: block;
+}
+
+/* ---------------------- ПЛАШКИ ПРОБЛЕМ ---------------------- */
+.problems-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.problem-chip {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+.problem-chip:hover {
+  border-color: var(--accent);
+}
+
+.problem-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------------------- СПИСОК ОПЦИОНАЛЬНЫХ ДЕТАЛЕЙ ---------------------- */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+  padding: 12px 14px;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+.option-btn:hover {
+  border-color: var(--accent);
+}
+
+.option-btn.is-active {
+  border-color: var(--accent);
+  background: #FFF3E8;
+}
+
+.option-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.option-btn.is-active .option-name {
+  color: var(--accent-dark);
+}
+
+.option-desc {
+  font-size: 12px;
+  color: var(--text-soft);
+}

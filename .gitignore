@@ -1,0 +1,22 @@
+# Временные скрипты сборки
+# (создавались для правок файлов, когда edit_existing_file не работал)
+build.js
+build_html.js
+build_css.js
+*.build.js
+
+# Рабочие файлы редакторов
+# C0.xcf — исходник узлов в GIMP, большой и меняется при каждой правке
+*.xcf
+*.psd
+*.ai
+
+# Служебные файлы Windows
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Временные файлы
+*.tmp
+*.log
+~$*

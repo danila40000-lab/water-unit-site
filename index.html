@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конструктор узла ввода воды</title>
+
+  <!-- ПОДКЛЮЧЕНИЕ СТИЛЕЙ -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================== ШАПКА ================== -->
+  <header class="site-header">
+    <div class="wrap">
+      <h1 class="site-title">Конструктор узла ввода воды</h1>
+      <p class="site-subtitle">Выберите базу и добавьте нужные опции — изображение обновится автоматически</p>
+    </div>
+  </header>
+
+  <!-- ================== ОСНОВНОЙ БЛОК ================== -->
+  <main class="layout wrap">
+
+    <!-- ЛЕВАЯ ПАНЕЛЬ -->
+    <aside class="parts-panel">
+
+      <!-- БЛОК 1: Переключатель базы -->
+      <h2 class="panel-title">Шаг 1. Выберите базу узла</h2>
+      <div class="base-selector">
+        <button id="base-minimal-btn" type="button" class="base-card">
+          <span class="base-card-title">Минимальный узел</span>
+          <span class="base-card-subtitle">Требование УК и водоканала</span>
+        </button>
+        <button id="base-optimal-btn" type="button" class="base-card">
+          <span class="base-card-title">Оптимальный узел</span>
+          <span class="base-card-subtitle">Базовая защита сантехники</span>
+        </button>
+      </div>
+
+      <!-- БЛОК 2: Пояснительный комментарий -->
+      <div id="base-description" class="base-description"></div>
+
+      <!-- БЛОК 3: Опциональные детали и проблемы -->
+      <div id="options-section" class="options-section">
+        <h2 class="panel-title">Шаг 2. Решите конкретные задачи</h2>
+        <p class="panel-hint">Выберите проблему — нужные детали подключатся автоматически. Или добавляйте детали вручную.</p>
+
+        <div id="problems-tags" class="problems-tags"></div>
+
+        <div id="options-list" class="options-list"></div>
+
+        <div class="options-lock-note">
+          🔒 Доступно после выбора «Оптимальный узел»
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ПРАВАЯ ПАНЕЛЬ: изображение узла -->
+    <section class="node-panel">
+
+      <div class="node-viewer" id="node-viewer">
+        <div class="node-stage" id="node-stage">
+          <img id="node-image" class="node-image"
+               src="" alt="Изображение узла ввода воды" draggable="false">
+          <div id="hotspots" class="hotspots-layer"></div>
+        </div>
+        <div id="image-placeholder" class="image-placeholder" hidden>
+          <span>Изображение узла №<b id="placeholder-node-id">1</b></span>
+          <small>Автор ещё не добавил PNG для этого узла</small>
+        </div>
+        <div class="zoom-controls" id="zoom-controls" aria-label="Управление масштабом">
+          <button type="button" class="zoom-btn" id="zoom-in-btn" title="Приблизить" aria-label="Приблизить">+</button>
+          <span class="zoom-value" id="zoom-value">100%</span>
+          <button type="button" class="zoom-btn" id="zoom-out-btn" title="Отдалить" aria-label="Отдалить">−</button>
+          <button type="button" class="zoom-btn zoom-btn-reset" id="zoom-reset-btn" title="Сбросить масштаб" aria-label="Сбросить масштаб">⟲</button>
+        </div>
+      </div>
+
+      <div class="node-info">
+        <h2 class="node-title" id="node-title">Узел №1</h2>
+        <p class="node-description" id="node-description"></p>
+        <ul class="node-parts-chips" id="node-parts-chips"></ul>
+      </div>
+
+      <button id="reset-btn" class="reset-btn" type="button">Сбросить опции</button>
+    </section>
+
+  </main>
+
+  <!-- ================== ПЛАШКА С КОНТАКТАМИ ================== -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-contacts">
+        <a class="footer-phone" href="tel:+78000000000">+7 (800) 000-00-00</a>
+        <span class="footer-note">Ежедневно с 9:00 до 21:00</span>
+      </div>
+      <button id="callback-btn" class="callback-btn" type="button">Заказать звонок</button>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Карточка детали, показывается при наведении/тапе на активную зону узла -->
+  <div id="part-card" class="part-card" role="tooltip" hidden>
+    <div class="part-card-photo-wrap">
+      <img class="part-card-photo" src="" alt="" hidden>
+      <span class="part-card-photo-fallback" hidden>1</span>
+    </div>
+    <div class="part-card-body">
+      <div class="part-card-head">
+        <span class="part-card-num">1</span>
+        <span class="part-card-name">Деталь</span>
+      </div>
+      <p class="part-card-desc"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

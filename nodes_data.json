@@ -1,0 +1,42 @@
+{
+  "_comment": "Узел №5 ОТСУТСТВУЕТ НАМЕРЕННО. Это рудимент старой логики. Узел №4 (node_04_core_reducer_checkvalve, parts: [1,3,4,5,6]) выполняет роль 'входа' на уровень 2. Как только в узле есть детали 4 и 6 одновременно — открывается доступ к условным деталям 2, 7, 8, 9, 10 (узлы 6–36). Не пытайся найти узел с id=5 — его нет.",
+
+  "nodes": [
+    { "id": 1,  "code": "node_01_core",                          "parts": [1, 3, 5],           "level": 1, "role": "core",           "scale": 1, "image": "S1/node_01_core.png" },
+    { "id": 2,  "code": "node_02_core_reducer",                  "parts": [1, 3, 4, 5],        "level": 1, "role": "core_plus",      "scale": 1, "image": "S1/node_02_core_reducer.png" },
+    { "id": 3,  "code": "node_03_core_checkvalve",               "parts": [1, 3, 5, 6],        "level": 1, "role": "core_plus",      "scale": 1, "image": "S1/node_03_core_checkvalve.png" },
+    { "id": 4,  "code": "node_04_core_reducer_checkvalve",       "parts": [1, 3, 4, 5, 6],     "level": 1, "role": "finish_level_1", "scale": 1, "image": "S1/node_04_core_reducer_checkvalve.png" },
+
+    { "id": 6,  "code": "node_06_leak",                          "parts": [1, 2, 3, 4, 5, 6],  "level": 2, "role": "extended", "scale": 2, "image": "S2/node_06_leak.png" },
+    { "id": 7,  "code": "node_07_mainfilter",                    "parts": [1, 3, 4, 5, 6, 7],  "level": 2, "role": "extended", "scale": 5, "image": "S5/node_07_mainfilter.png" },
+    { "id": 8,  "code": "node_08_finefilter",                    "parts": [1, 3, 4, 5, 6, 8],  "level": 2, "role": "extended", "scale": 3, "image": "S3/node_08_finefilter.png" },
+    { "id": 9,  "code": "node_09_manifold",                      "parts": [1, 3, 4, 5, 6, 9],  "level": 2, "role": "extended", "scale": 3, "image": "S3/node_09_manifold.png" },
+    { "id": 10, "code": "node_10_hammer",                        "parts": [1, 3, 4, 5, 6, 10], "level": 2, "role": "extended", "scale": 3, "image": "S3/node_10_hammer.png" },
+    { "id": 11, "code": "node_11_leak_mainfilter",               "parts": [1, 2, 3, 4, 5, 6, 7],  "level": 2, "role": "extended", "scale": 5, "image": "S5/node_11_leak_mainfilter.png" },
+    { "id": 12, "code": "node_12_leak_finefilter",               "parts": [1, 2, 3, 4, 5, 6, 8],  "level": 2, "role": "extended", "scale": 4, "image": "S4/node_12_leak_finefilter.png" },
+    { "id": 13, "code": "node_13_leak_manifold",                 "parts": [1, 2, 3, 4, 5, 6, 9],  "level": 2, "role": "extended", "scale": 3, "image": "S3/node_13_leak_manifold.png" },
+    { "id": 14, "code": "node_14_leak_hammer",                   "parts": [1, 2, 3, 4, 5, 6, 10], "level": 2, "role": "extended", "scale": 3, "image": "S3/node_14_leak_hammer.png" },
+    { "id": 15, "code": "node_15_mainfilter_finefilter",         "parts": [1, 3, 4, 5, 6, 7, 8],  "level": 2, "role": "extended", "scale": 5, "image": "S5/node_15_mainfilter_finefilter.png" },
+    { "id": 16, "code": "node_16_mainfilter_manifold",           "parts": [1, 3, 4, 5, 6, 7, 9],  "level": 2, "role": "extended", "scale": 5, "image": "S5/node_16_mainfilter_manifold.png" },
+    { "id": 17, "code": "node_17_mainfilter_hammer",             "parts": [1, 3, 4, 5, 6, 7, 10], "level": 2, "role": "extended", "scale": 5, "image": "S5/node_17_mainfilter_hammer.png" },
+    { "id": 18, "code": "node_18_finefilter_manifold",           "parts": [1, 3, 4, 5, 6, 8, 9],  "level": 2, "role": "extended", "scale": 4, "image": "S4/node_18_finefilter_manifold.png" },
+    { "id": 19, "code": "node_19_finefilter_hammer",             "parts": [1, 3, 4, 5, 6, 8, 10], "level": 2, "role": "extended", "scale": 4, "image": "S4/node_19_finefilter_hammer.png" },
+    { "id": 20, "code": "node_20_manifold_hammer",               "parts": [1, 3, 4, 5, 6, 9, 10], "level": 2, "role": "extended", "scale": 3, "image": "S3/node_20_manifold_hammer.png" },
+    { "id": 21, "code": "node_21_leak_mainfilter_finefilter",    "parts": [1, 2, 3, 4, 5, 6, 7, 8],  "level": 2, "role": "extended", "scale": 5, "image": "S5/node_21_leak_mainfilter_finefilter.png" },
+    { "id": 22, "code": "node_22_leak_mainfilter_manifold",      "parts": [1, 2, 3, 4, 5, 6, 7, 9],  "level": 2, "role": "extended", "scale": 5, "image": "S5/node_22_leak_mainfilter_manifold.png" },
+    { "id": 23, "code": "node_23_leak_mainfilter_hammer",        "parts": [1, 2, 3, 4, 5, 6, 7, 10], "level": 2, "role": "extended", "scale": 5, "image": "S5/node_23_leak_mainfilter_hammer.png" },
+    { "id": 24, "code": "node_24_leak_finefilter_manifold",      "parts": [1, 2, 3, 4, 5, 6, 8, 9],  "level": 2, "role": "extended", "scale": 4, "image": "S4/node_24_leak_finefilter_manifold.png" },
+    { "id": 25, "code": "node_25_leak_finefilter_hammer",        "parts": [1, 2, 3, 4, 5, 6, 8, 10], "level": 2, "role": "extended", "scale": 4, "image": "S4/node_25_leak_finefilter_hammer.png" },
+    { "id": 26, "code": "node_26_leak_manifold_hammer",          "parts": [1, 2, 3, 4, 5, 6, 9, 10], "level": 2, "role": "extended", "scale": 3, "image": "S3/node_26_leak_manifold_hammer.png" },
+    { "id": 27, "code": "node_27_mainfilter_finefilter_manifold","parts": [1, 3, 4, 5, 6, 7, 8, 9],  "level": 2, "role": "extended", "scale": 5, "image": "S5/node_27_mainfilter_finefilter_manifold.png" },
+    { "id": 28, "code": "node_28_mainfilter_finefilter_hammer",  "parts": [1, 3, 4, 5, 6, 7, 8, 10], "level": 2, "role": "extended", "scale": 5, "image": "S5/node_28_mainfilter_finefilter_hammer.png" },
+    { "id": 29, "code": "node_29_mainfilter_manifold_hammer",    "parts": [1, 3, 4, 5, 6, 7, 9, 10], "level": 2, "role": "extended", "scale": 5, "image": "S5/node_29_mainfilter_manifold_hammer.png" },
+    { "id": 30, "code": "node_30_finefilter_manifold_hammer",    "parts": [1, 3, 4, 5, 6, 8, 9, 10], "level": 2, "role": "extended", "scale": 4, "image": "S4/node_30_finefilter_manifold_hammer.png" },
+    { "id": 31, "code": "node_31_leak_mainfilter_finefilter_manifold", "parts": [1, 2, 3, 4, 5, 6, 7, 8, 9],  "level": 2, "role": "extended", "scale": 5, "image": "S5/node_31_leak_mainfilter_finefilter_manifold.png" },
+    { "id": 32, "code": "node_32_leak_mainfilter_finefilter_hammer",   "parts": [1, 2, 3, 4, 5, 6, 7, 8, 10], "level": 2, "role": "extended", "scale": 5, "image": "S5/node_32_leak_mainfilter_finefilter_hammer.png" },
+    { "id": 33, "code": "node_33_leak_mainfilter_manifold_hammer",     "parts": [1, 2, 3, 4, 5, 6, 7, 9, 10], "level": 2, "role": "extended", "scale": 5, "image": "S5/node_33_leak_mainfilter_manifold_hammer.png" },
+    { "id": 34, "code": "node_34_leak_finefilter_manifold_hammer",     "parts": [1, 2, 3, 4, 5, 6, 8, 9, 10], "level": 2, "role": "extended", "scale": 4, "image": "S4/node_34_leak_finefilter_manifold_hammer.png" },
+    { "id": 35, "code": "node_35_full",                                "parts": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "level": 2, "role": "extended", "scale": 5, "image": "S5/node_35_full.png" },
+    { "id": 36, "code": "node_36_mainfilter_finefilter_manifold_hammer","parts": [1, 3, 4, 5, 6, 7, 8, 9, 10],   "level": 2, "role": "extended", "scale": 5, "image": "S5/node_36_full_no_leak.png" }
+  ]
+}
